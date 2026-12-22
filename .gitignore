@@ -69,3 +69,6 @@ AGENTS.md
 .env
 !data/governance.json
 !data/governance.json
+
+# Frozen screening eval set (see eval/README.md)
+!eval/data/
