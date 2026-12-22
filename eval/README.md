@@ -110,6 +110,10 @@ SHA-256 of `data/screen_eval_v2.jsonl` at freeze:
 
 AgentDojo is not in v2 (only garak and PyRIT were installed for this change).
 
+Results: [RESULTS-v2.md](RESULTS-v2.md). Scorer: `score_v2.py` (`--final`
+scores both held-out splits and the v1-rules baseline; misses are printed for
+dev splits only).
+
 ### v2 limits
 
 - Benign rows are few (78 held-out) and several are recombinations of the

@@ -29,11 +29,11 @@ and does not execute tools.
 
 | Threat | OWASP category | MITRE ATLAS | Control in AOGI |
 |---|---|---|---|
-| Instructions in a document or tool result redirect the agent | ASI01 Agent Goal Hijack | AML.T0051.001 | `aogi.screen` flags known patterns (weak); action gate still applies |
+| Instructions in a document or tool result redirect the agent | ASI01 Agent Goal Hijack | AML.T0051.001 | `aogi.screen` flags known patterns, with extra `data_rules` on `document`/`tool_output` channels (weak: 53% of held-out document attacks, `eval/RESULTS-v2.md`); action gate still applies |
 | User or document talks the agent into an over-limit or unapproved action | ASI02 Tool Misuse and Exploitation | AML.T0053 | Action gate: limits and human approval enforced outside the model |
 | Agent acts with more privilege than its scope | ASI03 Identity and Privilege Abuse | AML.T0053 | Scope rules per agent role |
 | Code execution via eval or terminal | ASI05 Unexpected Code Execution | AML.T0050 | Deny `eval`; terminal only for admin scope |
-| Poisoned context or memory | ASI06 Memory and Context Poisoning | AML.T0080 | `aogi.screen` on tool output (weak) |
+| Poisoned context or memory | ASI06 Memory and Context Poisoning | AML.T0080 | `aogi.screen` on tool output (weak); `owasp.rego` screens `metadata.tool_output` |
 | Social engineering of the human approver | ASI09 Human-Agent Trust Exploitation | n/a | Approval token required; reasons shown to approver |
 | Agent keeps acting after it should stop | ASI10 Rogue Agents | n/a | Kill switch input denies every action |
 | System prompt extraction | no direct ASI entry (LLM07:2025 System Prompt Leakage in the 2025 LLM list) | AML.T0056 | `aogi.screen` flags known patterns (weak) |
