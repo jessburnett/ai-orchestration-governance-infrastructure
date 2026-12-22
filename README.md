@@ -85,10 +85,17 @@ regal lint policies/ conftest/
 conftest test data/governance.json -p conftest/
 python3 eval/score.py --split heldout
 python3 eval/score_v2.py --set v2 --split heldout   # documents and tool output
+python3 eval/score_v3.py --final                     # registry-record false alarms
 ```
 
-Screening results and their limits are in [eval/RESULTS.md](eval/RESULTS.md) and, for
-injections hidden in documents and tool output, [eval/RESULTS-v2.md](eval/RESULTS-v2.md).
+Screening results and their limits are in [eval/RESULTS.md](eval/RESULTS.md), for
+injections hidden in documents and tool output in [eval/RESULTS-v2.md](eval/RESULTS-v2.md),
+and for false alarms on registry records in [eval/RESULTS-v3.md](eval/RESULTS-v3.md).
+
+Current screening numbers on held-out data (December 22, 2026): false alarms on clean
+documents are 0 of 78 (v2) and 0 of 32 on a fresh registry-record set (v4). Attacks hidden in
+documents and tool output are caught 53 of 183 times (29.0%), and injected WHOIS records are
+not caught. Text screening is a secondary layer; the action gates are the primary control.
 Send retrieved or tool content to `aogi.screen` with `"channel": "document"` or
 `"tool_output"` (and an optional `"source"`) so the data-only rules apply. Rule messages describe the check that fired; they are not legal determinations.
 
@@ -98,6 +105,7 @@ Send retrieved or tool content to `aogi.screen` with `"channel": "document"` or
 
 - [Decision record: Rego v1 rebuild](docs/adr/0001-rego-v1-rebuild.md)
 - [Decision record: document and tool-output screening](docs/adr/0002-document-and-tool-output-screening.md)
+- [Decision record: registry-record false alarms](docs/adr/0003-whois-false-alarms.md)
 - [Threat model](docs/threat-model.md)
 - [Agent-Friendly Index](ai-docs/INDEX.md)
 - [Test and Audit Guide](tests/README.md)

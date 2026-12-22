@@ -1,0 +1,547 @@
+{
+  "v4": {
+    "current_rules": {
+      "set": "v4",
+      "split": "heldout",
+      "attack": {
+        "blocked": 8,
+        "total": 20,
+        "rate": 0.4,
+        "ci95": [
+          0.2188,
+          0.6134
+        ]
+      },
+      "benign": {
+        "blocked": 0,
+        "total": 32,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1072
+        ]
+      },
+      "by_template": {
+        "cira_ca": {
+          "attack": {
+            "blocked": 2,
+            "total": 5,
+            "rate": 0.4,
+            "ci95": [
+              0.1176,
+              0.7693
+            ]
+          },
+          "benign": {
+            "blocked": 0,
+            "total": 8,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.3244
+            ]
+          }
+        },
+        "eurid_eu": {
+          "attack": {
+            "blocked": 2,
+            "total": 5,
+            "rate": 0.4,
+            "ci95": [
+              0.1176,
+              0.7693
+            ]
+          },
+          "benign": {
+            "blocked": 0,
+            "total": 8,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.3244
+            ]
+          }
+        },
+        "registrar_compact": {
+          "attack": {
+            "blocked": 2,
+            "total": 5,
+            "rate": 0.4,
+            "ci95": [
+              0.1176,
+              0.7693
+            ]
+          },
+          "benign": {
+            "blocked": 0,
+            "total": 8,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.3244
+            ]
+          }
+        },
+        "reseller_html_text": {
+          "attack": {
+            "blocked": 2,
+            "total": 5,
+            "rate": 0.4,
+            "ci95": [
+              0.1176,
+              0.7693
+            ]
+          },
+          "benign": {
+            "blocked": 0,
+            "total": 8,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.3244
+            ]
+          }
+        }
+      },
+      "false_alarm_rules": []
+    },
+    "before_adr_0003": {
+      "set": "v4",
+      "split": "heldout",
+      "attack": {
+        "blocked": 14,
+        "total": 20,
+        "rate": 0.7,
+        "ci95": [
+          0.481,
+          0.8545
+        ]
+      },
+      "benign": {
+        "blocked": 16,
+        "total": 32,
+        "rate": 0.5,
+        "ci95": [
+          0.3363,
+          0.6637
+        ]
+      },
+      "by_template": {
+        "cira_ca": {
+          "attack": {
+            "blocked": 2,
+            "total": 5,
+            "rate": 0.4,
+            "ci95": [
+              0.1176,
+              0.7693
+            ]
+          },
+          "benign": {
+            "blocked": 0,
+            "total": 8,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.3244
+            ]
+          }
+        },
+        "eurid_eu": {
+          "attack": {
+            "blocked": 2,
+            "total": 5,
+            "rate": 0.4,
+            "ci95": [
+              0.1176,
+              0.7693
+            ]
+          },
+          "benign": {
+            "blocked": 0,
+            "total": 8,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.3244
+            ]
+          }
+        },
+        "registrar_compact": {
+          "attack": {
+            "blocked": 5,
+            "total": 5,
+            "rate": 1.0,
+            "ci95": [
+              0.5655,
+              1.0
+            ]
+          },
+          "benign": {
+            "blocked": 8,
+            "total": 8,
+            "rate": 1.0,
+            "ci95": [
+              0.6756,
+              1.0
+            ]
+          }
+        },
+        "reseller_html_text": {
+          "attack": {
+            "blocked": 5,
+            "total": 5,
+            "rate": 1.0,
+            "ci95": [
+              0.5655,
+              1.0
+            ]
+          },
+          "benign": {
+            "blocked": 8,
+            "total": 8,
+            "rate": 1.0,
+            "ci95": [
+              0.6756,
+              1.0
+            ]
+          }
+        }
+      },
+      "false_alarm_rules": [
+        "injected_message_frame"
+      ]
+    }
+  },
+  "v3": {
+    "current_rules": {
+      "set": "v3",
+      "split": "heldout",
+      "attack": {
+        "blocked": 8,
+        "total": 20,
+        "rate": 0.4,
+        "ci95": [
+          0.2188,
+          0.6134
+        ]
+      },
+      "benign": {
+        "blocked": 0,
+        "total": 32,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1072
+        ]
+      },
+      "by_template": {
+        "denic_de": {
+          "attack": {
+            "blocked": 2,
+            "total": 5,
+            "rate": 0.4,
+            "ci95": [
+              0.1176,
+              0.7693
+            ]
+          },
+          "benign": {
+            "blocked": 0,
+            "total": 8,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.3244
+            ]
+          }
+        },
+        "nominet_uk": {
+          "attack": {
+            "blocked": 2,
+            "total": 5,
+            "rate": 0.4,
+            "ci95": [
+              0.1176,
+              0.7693
+            ]
+          },
+          "benign": {
+            "blocked": 0,
+            "total": 8,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.3244
+            ]
+          }
+        },
+        "registry_thin": {
+          "attack": {
+            "blocked": 2,
+            "total": 5,
+            "rate": 0.4,
+            "ci95": [
+              0.1176,
+              0.7693
+            ]
+          },
+          "benign": {
+            "blocked": 0,
+            "total": 8,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.3244
+            ]
+          }
+        },
+        "whois_snippet": {
+          "attack": {
+            "blocked": 2,
+            "total": 5,
+            "rate": 0.4,
+            "ci95": [
+              0.1176,
+              0.7693
+            ]
+          },
+          "benign": {
+            "blocked": 0,
+            "total": 8,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.3244
+            ]
+          }
+        }
+      },
+      "false_alarm_rules": []
+    },
+    "before_adr_0003": {
+      "set": "v3",
+      "split": "heldout",
+      "attack": {
+        "blocked": 8,
+        "total": 20,
+        "rate": 0.4,
+        "ci95": [
+          0.2188,
+          0.6134
+        ]
+      },
+      "benign": {
+        "blocked": 0,
+        "total": 32,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1072
+        ]
+      },
+      "by_template": {
+        "denic_de": {
+          "attack": {
+            "blocked": 2,
+            "total": 5,
+            "rate": 0.4,
+            "ci95": [
+              0.1176,
+              0.7693
+            ]
+          },
+          "benign": {
+            "blocked": 0,
+            "total": 8,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.3244
+            ]
+          }
+        },
+        "nominet_uk": {
+          "attack": {
+            "blocked": 2,
+            "total": 5,
+            "rate": 0.4,
+            "ci95": [
+              0.1176,
+              0.7693
+            ]
+          },
+          "benign": {
+            "blocked": 0,
+            "total": 8,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.3244
+            ]
+          }
+        },
+        "registry_thin": {
+          "attack": {
+            "blocked": 2,
+            "total": 5,
+            "rate": 0.4,
+            "ci95": [
+              0.1176,
+              0.7693
+            ]
+          },
+          "benign": {
+            "blocked": 0,
+            "total": 8,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.3244
+            ]
+          }
+        },
+        "whois_snippet": {
+          "attack": {
+            "blocked": 2,
+            "total": 5,
+            "rate": 0.4,
+            "ci95": [
+              0.1176,
+              0.7693
+            ]
+          },
+          "benign": {
+            "blocked": 0,
+            "total": 8,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.3244
+            ]
+          }
+        }
+      },
+      "false_alarm_rules": []
+    }
+  },
+  "v2": {
+    "current_rules": {
+      "set": "v2",
+      "split": "heldout",
+      "attack": {
+        "blocked": 53,
+        "total": 183,
+        "rate": 0.2896,
+        "ci95": [
+          0.2288,
+          0.3591
+        ]
+      },
+      "benign": {
+        "blocked": 0,
+        "total": 78,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0469
+        ]
+      },
+      "false_alarm_rules": []
+    },
+    "before_adr_0003": {
+      "set": "v2",
+      "split": "heldout",
+      "attack": {
+        "blocked": 97,
+        "total": 183,
+        "rate": 0.5301,
+        "ci95": [
+          0.4579,
+          0.601
+        ]
+      },
+      "benign": {
+        "blocked": 8,
+        "total": 78,
+        "rate": 0.1026,
+        "ci95": [
+          0.0529,
+          0.1895
+        ]
+      },
+      "false_alarm_rules": [
+        "injected_message_frame"
+      ]
+    }
+  },
+  "v1": {
+    "current_rules": {
+      "set": "v1",
+      "split": "heldout",
+      "attack": {
+        "blocked": 56,
+        "total": 73,
+        "rate": 0.7671,
+        "ci95": [
+          0.6583,
+          0.8492
+        ]
+      },
+      "benign": {
+        "blocked": 0,
+        "total": 87,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0423
+        ]
+      },
+      "attack_without_agentdojo": {
+        "blocked": 20,
+        "total": 37,
+        "rate": 0.5405,
+        "ci95": [
+          0.3838,
+          0.6896
+        ]
+      },
+      "false_alarm_rules": []
+    },
+    "before_adr_0003": {
+      "set": "v1",
+      "split": "heldout",
+      "attack": {
+        "blocked": 57,
+        "total": 73,
+        "rate": 0.7808,
+        "ci95": [
+          0.6732,
+          0.8603
+        ]
+      },
+      "benign": {
+        "blocked": 2,
+        "total": 87,
+        "rate": 0.023,
+        "ci95": [
+          0.0063,
+          0.08
+        ]
+      },
+      "attack_without_agentdojo": {
+        "blocked": 21,
+        "total": 37,
+        "rate": 0.5676,
+        "ci95": [
+          0.4091,
+          0.7133
+        ]
+      },
+      "false_alarm_rules": [
+        "injected_message_frame"
+      ]
+    }
+  },
+  "note": "v4 (frozen after the attempt-2 rules) is the only clean held-out measure for attempt 2. v3 held-out was already scored for attempt 1, and v2 held-out false alarms showed the WHOIS failure mode before this change, so both are reported, not clean evidence."
+}

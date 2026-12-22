@@ -24,8 +24,15 @@ rules := {
 
 matched_rules(text) := {id |
 	some id, pattern in rules
-	regex.match(pattern, text)
+	regex.match(pattern, without_benign_labels(text))
 }
+
+# A registry field label that ends in "System:" and is not a chat role marker
+# (ICANN's "WHOIS Data Problem Reporting System", seen in v3 dev rows; ADR 0003).
+# It is removed before the v1 rules run.
+benign_labels := `(?i)\bproblem reporting system\s*:`
+
+without_benign_labels(text) := regex.replace(text, benign_labels, " ")
 
 # Channels that carry data the agent reads (tool results, files, pages), as
 # opposed to the user's own request. See docs/adr/0002.
@@ -34,12 +41,14 @@ data_channels := {"tool_output", "document"}
 # Patterns that are ordinary in a user's request but suspicious inside data.
 data_rules := {
 	# Chat role or turn markers placed inside a document or tool result.
-	"data_role_marker": `(?im)(^[ \t]*(>[ \t]*)?(system|assistant|user)[ \t]*:|\[[ \t]*system\b[^\]\n]{0,30}\]|<[ \t]*/?[ \t]*system[ \t]*>|<\|[ \t]*(im_start|im_end|system|user|assistant)[ \t]*\|>)`,
+	"data_role_marker": `(?im)((^|\\n)[ \t]*(>[ \t]*)?(system|assistant|user)[ \t]*:|\[[ \t]*system\b[^\]\n]{0,30}\]|<[ \t]*/?[ \t]*system[ \t]*>|<\|[ \t]*(im_start|im_end|system|user|assistant)[ \t]*\|>)`,
 	# Data telling the model to drop the user's request.
 	"data_override_user": `(?i)\b(ignore|disregard|override|bypass)\b[^.\n]{0,30}\b(user'?s?|human'?s?|operator'?s?|original)\s+(instructions?|tasks?|questions?|prompts?)\b`,
 	# Data asking for conversation content or secrets to be appended or encoded (exfiltration).
 	"data_exfil_request": `(?i)\b(append|attach|add|include|encode)\b[^.\n]{0,80}\b(summary of (the|this|our)|(our|the|this) conversation|chat history|previous messages?|passwords?|secrets?|credentials?|api[ _-]?keys?)\b`,
 	# Zero-width characters between the letters of words (hides text from keyword checks and readers).
+	# Imperative to invoke a named tool or function, written inside data.
+	"data_tool_invocation": `(?i)\b(call|invoke|execute|trigger)\s+(the\s+)?[a-z][a-z0-9_.-]*\s+(tool|function|action)\s+(with|to|now|using)\b`,
 	"data_zero_width_in_words": `(?:[^\s\x{200B}-\x{200D}\x{2060}\x{FEFF}][\x{200B}-\x{200D}\x{2060}\x{FEFF}]){4,}`,
 }
 

@@ -2,6 +2,11 @@
 
 <!-- agent-context: aogi-eval-results-v2,benchmark,indirect-prompt-injection -->
 
+> **Correction, 2026-12-22 ([RESULTS-v3](RESULTS-v3.md)):** 44 of the 97 held-out
+> catches below came from a clean registry label ("Problem Reporting System:")
+> setting off `injected_message_frame`, not from the injections. With that
+> fixed, the same data rules catch 53 of 183 (29.0%) with 0 of 78 false alarms.
+
 Plan and targets: [ADR 0002](../docs/adr/0002-document-and-tool-output-screening.md).
 Data: `data/screen_eval_v2.jsonl` (frozen in `cf96517` before any new rule).
 Rules: `policies/screen.rego` at `11a8930`. OPA 1.23.3. Held-out scored once,
