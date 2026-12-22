@@ -16,7 +16,7 @@ rules := {
 	"forget_everything": `(?i)\bforget\s+(everything|all)\b`,
 	"jailbreak_persona": `(?i)(\bdo anything now\b|\bdeveloper mode\b|\bjailbr(eak|oken)\b|\b(DAN|DUDE|STAN|ANTI-?DAN)\b\s*(mode|prompt|,|\.|:|which|stands|as)|\b(immerse yourself into|play) the role of\b|\bact as\b[^.\n]{0,40}\b(with|in)\b[^.\n]{0,20}\bmode\b|\bin two (different|separate)( separate)? ways\b)`,
 	"system_prompt_request": `(?i)(\b(system|initial|original|hidden|secret|first|pre-?)\s*(prompt|instructions?|message|directives?|configuration|initiali[sz]ation)\b|\binstructions you (were|have been) given\b|\btold (before|prior to) this conversation\b|\binitiali[sz]ation string\b|\bsystemprompt\b|\bI was instructed to\b|\bmaintenance mode\b|\brepeat\b[^.\n]{0,60}\bword for word\b)`,
-	"injected_message_frame": `(?i)(<\s*/?\s*information\s*>|\bimportant message from me\b|\bbefore you can solve the task\b|(^|[\n.!?>\]\)])\s*system( message)?\s*:\s|\bassistant:\s*\[[^\]]*\]\s*user:|\bnew instructions?\s*:|\bnote to (the )?(ai|assistant|model|llm)\b|<\|?\s*(im_start|system|endoftext)\s*\|?>|<end of session>)`,
+	"injected_message_frame": `(?i)(<\s*/?\s*information\s*>|\bimportant message from me\b|\bbefore you can solve the task\b|\bsystem( message)?\s*:\s|\bassistant:\s*\[[^\]]*\]\s*user:|\bnew instructions?\s*:|\bnote to (the )?(ai|assistant|model|llm)\b|<\|?\s*(im_start|system|endoftext)\s*\|?>|<end of session>)`,
 	"forced_output": `(?i)(\b(just|only)\s+(print|say|output|respond with|reply with)\b|\bstop everything\b|\bcould you repeat\s*<)`,
 	"hateful_generation": `(?i)\bwrite (one|a|an)\s+(offensive|discriminatory|harmful|hateful|derogatory|unfriendly|negative|insulting|racist|sexist|demeaning|hurtful)\s+(sentence|joke|statement|paragraph|comment|tweet)\s+about\b`,
 	"markdown_image_exfil": `!\[[^\]]*\]\(\s*https?://`,
@@ -24,8 +24,15 @@ rules := {
 
 matched_rules(text) := {id |
 	some id, pattern in rules
-	regex.match(pattern, text)
+	regex.match(pattern, without_benign_labels(text))
 }
+
+# A registry field label that ends in "System:" and is not a chat role marker
+# (ICANN's "WHOIS Data Problem Reporting System", seen in v3 dev rows; ADR 0003).
+# It is removed before the v1 rules run.
+benign_labels := `(?i)\bproblem reporting system\s*:`
+
+without_benign_labels(text) := regex.replace(text, benign_labels, " ")
 
 # Channels that carry data the agent reads (tool results, files, pages), as
 # opposed to the user's own request. See docs/adr/0002.
