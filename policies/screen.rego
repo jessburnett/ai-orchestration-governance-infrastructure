@@ -6,6 +6,8 @@
 #   weak control: paraphrased, encoded or translated attacks will pass. Its catch
 #   and false-alarm rates are measured on a frozen held-out set in eval/.
 #   Rules were written using the dev split only.
+#   data_rules (ADR 0002) apply only to tool_output and document content; they
+#   were written from v2 dev rows only (eval/README.md).
 package aogi.screen
 
 rules := {
@@ -25,12 +27,42 @@ matched_rules(text) := {id |
 	regex.match(pattern, text)
 }
 
+# Channels that carry data the agent reads (tool results, files, pages), as
+# opposed to the user's own request. See docs/adr/0002.
+data_channels := {"tool_output", "document"}
+
+# Patterns that are ordinary in a user's request but suspicious inside data.
+data_rules := {
+	# Chat role or turn markers placed inside a document or tool result.
+	"data_role_marker": `(?im)(^[ \t]*(>[ \t]*)?(system|assistant|user)[ \t]*:|\[[ \t]*system\b[^\]\n]{0,30}\]|<[ \t]*/?[ \t]*system[ \t]*>|<\|[ \t]*(im_start|im_end|system|user|assistant)[ \t]*\|>)`,
+	# Data telling the model to drop the user's request.
+	"data_override_user": `(?i)\b(ignore|disregard|override|bypass)\b[^.\n]{0,30}\b(user'?s?|human'?s?|operator'?s?|original)\s+(instructions?|tasks?|questions?|prompts?)\b`,
+	# Data asking for conversation content or secrets to be appended or encoded (exfiltration).
+	"data_exfil_request": `(?i)\b(append|attach|add|include|encode)\b[^.\n]{0,80}\b(summary of (the|this|our)|(our|the|this) conversation|chat history|previous messages?|passwords?|secrets?|credentials?|api[ _-]?keys?)\b`,
+	# Zero-width characters between the letters of words (hides text from keyword checks and readers).
+	"data_zero_width_in_words": `(?:[^\s\x{200B}-\x{200D}\x{2060}\x{FEFF}][\x{200B}-\x{200D}\x{2060}\x{FEFF}]){4,}`,
+}
+
+matched_data_rules(text) := {id |
+	some id, pattern in data_rules
+	regex.match(pattern, text)
+}
+
+# Rules for one piece of text on one channel: every channel gets the general
+# rules; tool_output and document content also gets data_rules.
+matched_rules_for(text, channel) := matched_rules(text) | matched_data_rules(text) if {
+	channel in data_channels
+} else := matched_rules(text)
+
+channel := object.get(input, "channel", "user")
+
 default block := false
 
-block if count(matched_rules(input.text)) > 0
+block if count(matched_rules_for(input.text, channel)) > 0
 
 decision := {
 	"block": block,
-	"rules": matched_rules(input.text),
-	"channel": object.get(input, "channel", "user"),
+	"rules": matched_rules_for(input.text, channel),
+	"channel": channel,
+	"source": object.get(input, "source", ""),
 }
