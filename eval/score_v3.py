@@ -1,6 +1,7 @@
 """Score AOGI's screen on the v3 registry-record set (docs/adr/0003).
 
     python3 eval/score_v3.py --split dev                # tuning view, current rules
+    python3 eval/score_v3.py --set v4 --split heldout   # current rules only (no git needed)
     python3 eval/score_v3.py --final --out eval/results/v3   # held-out, scored once
 
 --final scores, with the current rules and with master's rules before ADR 0003
@@ -55,12 +56,13 @@ def before_policy():
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--set", dest="data_set", choices=["v3", "v4"], default="v3")
     ap.add_argument("--split", choices=["dev", "heldout"], default="dev")
     ap.add_argument("--final", action="store_true")
     ap.add_argument("--out")
     a = ap.parse_args()
     if not a.final:
-        print(json.dumps(summarise("v3", a.split, POLICY), indent=2))
+        print(json.dumps(summarise(a.data_set, a.split, POLICY), indent=2))
         return
     old = before_policy()
     report = {}

@@ -46,6 +46,8 @@ jobs:
           python3 eval/score_v2.py --set v2 --split dev
           python3 eval/score_v2.py --set v2 --split heldout
           python3 eval/score_v2.py --set v1 --split heldout
+          python3 eval/score_v3.py --set v3 --split heldout
+          python3 eval/score_v3.py --set v4 --split heldout
 
   conftest:
     runs-on: ubuntu-latest

@@ -14,6 +14,8 @@ Public sandbox for the Microsoft Agent Governance Toolkit (vendored at `toolkit/
 - `eval/RESULTS.md` — measured screening catch and false-alarm rates
 - `docs/adr/0002-document-and-tool-output-screening.md` — data-channel screening plan
 - `eval/RESULTS-v2.md` — document and tool-output injection results
+- `docs/adr/0003-whois-false-alarms.md` — registry-record false-alarm fix
+- `eval/RESULTS-v3.md` — false alarms on registry records, with corrected v2 catch rate
 
 ## Layout
 - `aogi/` — governance engine (hub, middleware, dashboard, crypto, sandbox)

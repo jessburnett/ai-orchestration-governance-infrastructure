@@ -55,3 +55,13 @@ frozen set is needed.
   alarms are solved for all documents.
 - Registry records are only one kind of benign document; emails, web pages and
   code are still missing from the benign sets (see `eval/RESULTS-v2.md`).
+
+## Outcome (2026-12-22)
+
+Attempt 1 (line-start `system:` pattern) and attempt 2 (strip only the
+"Problem Reporting System:" label) both cleared the false alarms. Attempt 1's
+held-out run showed v2 catches falling from 97 to 53; all 44 were accidental
+catches caused by the same label. Attempt 2 is kept because it changes the
+least. It was measured on v4, a fresh set frozen after its rules: 0 of 32 false
+alarms (was 16 of 32), 8 of 20 injected records caught (was 14 of 20, of which
+6 were accidental). Full results: [RESULTS-v3](../../eval/RESULTS-v3.md).
