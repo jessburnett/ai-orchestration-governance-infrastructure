@@ -1,0 +1,40 @@
+# Local Semgrep rules for AOGI. They run offline; CI may add registry packs.
+rules:
+  - id: secret-env-default
+    languages: [python]
+    severity: ERROR
+    message: Secret read from the environment with a hard-coded fallback. Require it with os.environ[...] instead.
+    patterns:
+      - pattern: os.getenv($NAME, $DEFAULT)
+      - metavariable-regex:
+          metavariable: $NAME
+          regex: (?i).*(KEY|SECRET|TOKEN|PASSWORD).*
+      - metavariable-pattern:
+          metavariable: $DEFAULT
+          patterns:
+            - pattern-not: "None"
+            - pattern-not: '""'
+  - id: python-eval-exec
+    languages: [python]
+    severity: ERROR
+    message: eval/exec on dynamic input can run attacker code (OWASP ASI05).
+    pattern-either:
+      - pattern: eval($X)
+      - pattern: exec($X)
+  - id: subprocess-shell-true
+    languages: [python]
+    severity: ERROR
+    message: subprocess with shell=True can enable command injection.
+    pattern: subprocess.$F(..., shell=True, ...)
+  - id: requests-without-timeout
+    languages: [python]
+    severity: WARNING
+    message: HTTP call without a timeout can hang the governance path.
+    patterns:
+      - pattern-either:
+          - pattern: requests.$M(...)
+          - pattern: http_requests.$M(...)
+      - metavariable-regex:
+          metavariable: $M
+          regex: ^(get|post|put|delete|patch)$
+      - pattern-not: $R.$M(..., timeout=$T, ...)

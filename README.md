@@ -15,7 +15,10 @@ AOGI is a **policy-as-code sandbox** for researching, building, and red-teaming 
 
 | Path | Contents |
 |------|----------|
-| `policies/` | OPA/Rego governance policies — EU AI Act finance domain, healthcare, SaaS |
+| `policies/` | OPA/Rego governance policies (Rego v1) with unit tests: action gates, jurisdiction checks, text screening |
+| `conftest/` | conftest checks on `data/governance.json` |
+| `eval/` | Frozen screening eval set, scorer and results |
+| `docs/` | Decision records and threat model |
 | `data/` | Governance configuration loaded by policies — allowlists, risk classifications, egress patterns |
 | `examples/` | Evaluators and red-team tooling wiring policies to AGT and agentrust-trace |
 | `tests/` | Policy unit tests and integration tests |
@@ -70,8 +73,27 @@ export HUB_API_KEY=$(openssl rand -hex 32)
 
 ---
 
+## Policy checks
+
+Policies use Rego v1 and need OPA 1.x. CI (`.github/workflows/policy-ci.yml`) runs the same steps:
+
+```bash
+opa check --strict policies/ conftest/ data/governance.json
+opa fmt --fail --list policies/ conftest/
+opa test --coverage --threshold 90 policies/ data/governance.json
+regal lint policies/ conftest/
+conftest test data/governance.json -p conftest/
+python3 eval/score.py --split heldout
+```
+
+Screening results and their limits are in [eval/RESULTS.md](eval/RESULTS.md). Rule messages describe the check that fired; they are not legal determinations.
+
+---
+
 ## Documentation
 
+- [Decision record: Rego v1 rebuild](docs/adr/0001-rego-v1-rebuild.md)
+- [Threat model](docs/threat-model.md)
 - [Agent-Friendly Index](ai-docs/INDEX.md)
 - [Test and Audit Guide](tests/README.md)
 

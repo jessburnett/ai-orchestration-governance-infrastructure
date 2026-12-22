@@ -1,5 +1,7 @@
 # AOGI: Agent-Friendly Documentation Index
 
+<!-- agent-context: aogi-docs-index,capabilities,policy-quality -->
+
 Welcome, Agent. This repository contains the **AI Orchestration Governance Infrastructure (AOGI) SANDBOX**, a centralized control plane for autonomous fleet governance.
 
 ## 🤖 System Hierarchy
@@ -23,6 +25,11 @@ The AOGI system is organized into a **5-Pillar CAF Lifecycle** and an **Executiv
 - [Capability: Crypto-Agility](capabilities/CRYPTO_AGILITY.md)
 - [Capability: Intelligent Safety](capabilities/LLM_SAFETY.md)
 - [Capability: HITL Oversight](capabilities/HITL_REVIEW.md)
+
+## 🧪 Policy quality
+- [Decision record: Rego v1 rebuild](../docs/adr/0001-rego-v1-rebuild.md)
+- [Threat model](../docs/threat-model.md)
+- [Screening eval results](../eval/RESULTS.md)
 
 ## 🗺️ Roadmaps
 - [Roadmap: Education & Child Safety Pack](../blueprints/roadmap.md) — in flight

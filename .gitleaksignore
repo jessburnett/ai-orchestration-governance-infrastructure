@@ -1,0 +1,30 @@
+# Known findings reviewed on 2026-12-22: an old development default for HUB_API_KEY
+# in past commits and in fix_secrets.py (the one-off script that removed it).
+# The code now requires HUB_API_KEY from the environment with no default.
+# Treat that old default as burned: never use it as a real key.
+2121fccb6b96c9ea201171de3427803a98daf618:README.md:generic-api-key:85
+3dc82242808c331245412e0da8e82bccdb697378:README.md:generic-api-key:48
+f076115f9f1a78a37c2dc21366e8260eb06e6fb2:README.md:generic-api-key:43
+f076115f9f1a78a37c2dc21366e8260eb06e6fb2:dashboard.py:generic-api-key:14
+f076115f9f1a78a37c2dc21366e8260eb06e6fb2:docker-compose.yml:generic-api-key:25
+f076115f9f1a78a37c2dc21366e8260eb06e6fb2:docker-compose.yml:generic-api-key:40
+f076115f9f1a78a37c2dc21366e8260eb06e6fb2:docker-compose.yml:generic-api-key:53
+f076115f9f1a78a37c2dc21366e8260eb06e6fb2:ecosystem_hub.py:generic-api-key:12
+f076115f9f1a78a37c2dc21366e8260eb06e6fb2:langchain_governance.py:generic-api-key:21
+f076115f9f1a78a37c2dc21366e8260eb06e6fb2:langchain_governance.py:generic-api-key:41
+f076115f9f1a78a37c2dc21366e8260eb06e6fb2:tests/test_governance.py:generic-api-key:7
+f0c5133adb23606506bbc92a4a4dd52b14785544:aogi/common.py:generic-api-key:13
+f92881323e206a32de2ff451bef490da2480b482:fix_secrets.py:generic-api-key:11
+f92881323e206a32de2ff451bef490da2480b482:fix_secrets.py:generic-api-key:15
+f92881323e206a32de2ff451bef490da2480b482:fix_secrets.py:generic-api-key:20
+f92881323e206a32de2ff451bef490da2480b482:fix_secrets.py:generic-api-key:26
+f92881323e206a32de2ff451bef490da2480b482:fix_secrets.py:generic-api-key:32
+f92881323e206a32de2ff451bef490da2480b482:fix_secrets.py:generic-api-key:36
+f92881323e206a32de2ff451bef490da2480b482:fix_secrets.py:generic-api-key:40
+fix_secrets.py:generic-api-key:11
+fix_secrets.py:generic-api-key:15
+fix_secrets.py:generic-api-key:20
+fix_secrets.py:generic-api-key:26
+fix_secrets.py:generic-api-key:32
+fix_secrets.py:generic-api-key:36
+fix_secrets.py:generic-api-key:40

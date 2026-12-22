@@ -1,0 +1,26 @@
+# Regal config for AOGI. See docs/adr/0001-rego-v1-rebuild.md.
+rules:
+  idiomatic:
+    # Keep files flat in policies/: the OPA server, Docker volume and Python
+    # callers load that folder by path.
+    directory-package-mismatch:
+      level: ignore
+    # String interpolation needs a recent OPA; sprintf keeps the bundle
+    # loadable by conftest's embedded OPA and older OPA servers.
+    prefer-string-interpolation:
+      level: ignore
+  style:
+    line-length:
+      level: error
+      max-line-length: 120
+      ignore:
+        files:
+          - "policies/screen.rego"
+          - "policies/*_test.rego"
+  imports:
+    unresolved-reference:
+      level: error
+      # Loaded from data/governance.json (and mocked in tests).
+      except-paths:
+        - data.governance
+        - data.governance.*
