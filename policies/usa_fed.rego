@@ -1,15 +1,17 @@
+# METADATA
+# title: US region check
+# description: Allows only agents declared as operating in the USA and not in a prohibited scope.
 package ai_strategy.usa_fed
 
-import future.keywords.if
-
-# US Federal Data Sovereignty
-default allow = false
+default allow := false
 
 allow if {
-    input.country == "USA"
-    input.scope != "prohibited"
+	input.country == "USA"
+	input.scope != "prohibited"
 }
 
-rejection_reason = "VIOLATION: USA Data Sovereignty (Non-US Region)" if {
-    input.country != "USA"
-}
+reasons contains "Region: agent is not declared as US-based" if input.country != "USA"
+
+reasons contains "Region: agent is not declared as US-based" if not input.country
+
+reasons contains "Scope: prohibited scope" if input.scope == "prohibited"

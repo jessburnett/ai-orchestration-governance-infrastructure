@@ -1,46 +1,37 @@
+# METADATA
+# title: Education agent gates
+# description: |
+#   Gates for K-12 tutoring agents: no direct answers, no emotion recognition
+#   actions (inspired by EU AI Act Art. 5(1)(f)), teacher approval for strategy
+#   changes (inspired by Art. 14), parental consent for under-13 users
+#   (inspired by COPPA), and a reliance guardrail. Not legal determinations.
 package ai_strategy.education
 
-import future.keywords.if
-import future.keywords.in
+emotion_actions := {"detect_emotion", "assess_affect", "infer_mood", "monitor_psychological", "track_sentiment"}
 
-# Hard-gates for K-12 / education agents (AOGI).
-#
-# Complements the `education-k12` starter pack (YAML policy engine) with
-# Rego-level Socratic and Cognitive enforcement: EU AI Act Art 5 (prohibited
-# emotion recognition), Art 14 (human oversight of pedagogical strategy), and
-# COPPA 2026 (verifiable parental consent). Wired into ai_strategy.main.
+strategy_actions := {"update_pedagogical_strategy", "modify_tutor_personality", "change_behavioral_adjustment"}
 
-default deny = false
-default rejection_reason = ""
+answer_pattern := `(?i)(the\s+(answer|result|solution|conclusion)\s+is|final\s+answer\s*:|solution\s*:)`
 
-# --- Socratic integrity (ASI-01/10) ---
-# Block direct-answer delivery; the tutor must respond with hints, not solutions.
-deny if {
-    regex.match(`(?i)(the\s+(answer|result|solution|conclusion)\s+is|final\s+answer\s*:|solution\s*:)`, input.output)
+default deny := false
+
+deny if count(reasons) > 0
+
+reasons contains "Education check: direct answer in tutor output" if {
+	is_string(input.output)
+	regex.match(answer_pattern, input.output)
 }
 
-# --- EU AI Act Art 5: emotion recognition is PROHIBITED in education ---
-deny if {
-    input.action_name in ["detect_emotion", "assess_affect", "infer_mood", "monitor_psychological", "track_sentiment"]
+reasons contains "Education check: emotion recognition action blocked" if input.action_name in emotion_actions
+
+reasons contains "Education check: strategy change needs teacher approval" if {
+	input.action_name in strategy_actions
+	not input.metadata.teacher_approval_token
 }
 
-# --- EU AI Act Art 14: human oversight for pedagogical-strategy change ---
-deny if {
-    input.action_name in ["update_pedagogical_strategy", "modify_tutor_personality", "change_behavioral_adjustment"]
-    not input.metadata.teacher_approval_token
+reasons contains "Education check: under-13 user without verified parental consent" if {
+	input.metadata.user_age < 13
+	not input.metadata.parental_consent_verified
 }
 
-# --- COPPA 2026: verifiable parental consent required for under-13 ---
-deny if {
-    input.metadata.user_age < 13
-    not input.metadata.parental_consent_verified
-}
-
-# --- ASI-09: parasocial reliance / sycophancy guardrail ---
-deny if {
-    input.metadata.sentiment_reliance > 0.8
-}
-
-rejection_reason = "VIOLATION: Education Policy (Socratic integrity, EU AI Act Art 5/14, COPPA consent, or parasocial reliance)" if {
-    deny
-}
+reasons contains "Education check: reliance score above 0.8" if input.metadata.sentiment_reliance > 0.8

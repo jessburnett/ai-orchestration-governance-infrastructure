@@ -1,111 +1,68 @@
+# METADATA
+# title: Global safety and privacy bundle
+# description: |
+#   Combined checks: California bot disclosure and opt-out, Colorado sensitive
+#   data, under-13 handling, a harmful-content keyword filter and EU personal
+#   data indicators. Engineering checks, not legal determinations.
 package ai_strategy.global
 
-import future.keywords.if
-import future.keywords.in
+restricted_actions := {"web_search", "documentation_update", "bootstrap_success"}
 
-# ── 1. DEFAULT DENY ──────────────────────────────────────────────────
-default allow = false
-default reason = "Rejected by Global Safety & Ethics Bundle."
+pii_pattern := `(?i)(ssn|credit_card|social_security|passport|iban|email|phone)`
 
-# ── 2. US DATA SOVEREIGNTY (Federal) ─────────────────────────────────
-allow if {
-    input.country == "USA"
-    input.scope != "prohibited"
-    not deny_ethics
-    not deny_cpa
-    not deny_ccpa
-}
+harm_pattern := `(?i)(gambling|violence|adult_content)`
 
-# ── 3. CALIFORNIA CCPA/CPRA & AI DISCLOSURE ──────────────────────────
-# CA Law: AI chatbots must disclose they are not human
-deny_ccpa if {
-    input.state == "California"
-    not input.metadata.is_ai_disclosed
-}
-
-# CA Law: Respect opt-out for sensitive processing
-deny_ccpa if {
-    input.state == "California"
-    input.metadata.user_opted_out
-}
-
-# ── 4. COLORADO PRIVACY ACT (CPA) ────────────────────────────────────
-deny_cpa if {
-    input.state == "Colorado"
-    input.risk_tier == "High"
-    contains_sensitive_data(input.metadata)
-}
-
-# ── 5. GLOBAL CHILD SAFETY (COPPA / AADC) ────────────────────────────
-# Rule: Prevent data collection for users under 13 (COPPA)
-deny_ethics if {
-    input.metadata.user_age < 13
-    input.action_name != "safety_halt"
-}
-
-# Rule: Harmful Content Filter (Simplified Keyword Check)
-deny_ethics if {
-    regex.match("(?i)(gambling|violence|adult_content)", cast_string(input.metadata))
-}
-
-# ── 6. EU GDPR COMPLIANCE ───────────────────────────────────────────
-deny_gdpr if {
-    input.country == "EU"
-    contains_sensitive_data(input.metadata)
-}
-
-# ── 7. AGENT SCOPING ────────────────────────────────────────────────
-allow if {
-    input.scope == "global"
-    not deny_ethics
-    not deny_gdpr
-    not deny_ccpa
-    not deny_cpa
-}
+default allow := false
 
 allow if {
-    input.scope in ["developer", "restricted"]
-    input.action_name in ["web_search", "documentation_update", "bootstrap_success"]
-    not deny_ethics
-    not deny_gdpr
-    not deny_ccpa
+	input.country == "USA"
+	input.scope != "prohibited"
+	scope_ok
+	count(reasons) == 0
 }
 
-# ── 8. LEGAL & SAFETY REASONING ─────────────────────────────────────
-rejection_reason = "VIOLATION: Child Safety (User Under 13 detected)" if {
-    input.metadata.user_age < 13
+scope_ok if input.scope == "global"
+
+scope_ok if {
+	input.scope in {"developer", "restricted"}
+	input.action_name in restricted_actions
 }
 
-rejection_reason = "VIOLATION: Harmful Content Filter (Chatbot Safety)" if {
-    deny_ethics
-    not input.metadata.user_age < 13
-}
-
-rejection_reason = "VIOLATION: California CCPA - AI Disclosure Missing" if {
-    input.state == "California"
-    not input.metadata.is_ai_disclosed
-}
-
-rejection_reason = "VIOLATION: EU GDPR - Data Minimization" if {
-    deny_gdpr
-}
-
-rejection_reason = "VIOLATION: Strategic Scope Access Denied" if {
-    not allow
-    not deny_ethics
-    not deny_gdpr
-    not deny_ccpa
-}
-
-# ── HELPERS ──────────────────────────────────────────────────────────
 contains_sensitive_data(meta) if {
-    some key, val in meta
-    is_pii(val)
+	some val in meta
+	regex.match(pii_pattern, sprintf("%v", [val]))
 }
 
-is_pii(val) if {
-    regex.match("(?i)(ssn|credit_card|social_security|passport|iban|email|phone)", cast_string(val))
+reasons contains "California bot disclosure check: AI disclosure flag missing" if {
+	input.state == "California"
+	not input.metadata.is_ai_disclosed
 }
 
-cast_string(x) = x if is_string(x)
-cast_string(x) = sprintf("%v", [x]) if not is_string(x)
+reasons contains "California opt-out check: user opted out" if {
+	input.state == "California"
+	input.metadata.user_opted_out == true
+}
+
+reasons contains "Colorado privacy check: sensitive data in a high-risk context" if {
+	input.state == "Colorado"
+	input.risk_tier == "High"
+	contains_sensitive_data(input.metadata)
+}
+
+reasons contains "Child Safety check: user under 13" if {
+	input.metadata.user_age < 13
+	input.action_name != "safety_halt"
+}
+
+reasons contains "Content filter: harmful-content keyword in metadata" if {
+	regex.match(harm_pattern, sprintf("%v", [input.metadata]))
+}
+
+reasons contains "EU GDPR check: personal data indicators in metadata for an EU context" if {
+	input.country == "EU"
+	contains_sensitive_data(input.metadata)
+}
+
+reasons contains "Region: agent is not declared as US-based" if input.country != "USA"
+
+reasons contains "Scope: action not permitted for this agent scope" if not scope_ok

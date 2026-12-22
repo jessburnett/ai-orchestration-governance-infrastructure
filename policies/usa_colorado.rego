@@ -1,70 +1,57 @@
+# METADATA
+# title: USA and Colorado checks
+# description: |
+#   Region and scope checks, a sensitive-data check for high-risk Colorado
+#   contexts (inspired by the Colorado Privacy Act), and a notice check
+#   inspired by Colorado SB 26-189, which from 2027-01-01 requires deployers of
+#   covered automated decision-making technology to give consumers notice at the
+#   point of interaction. Engineering checks only; they do not establish that a
+#   deployment meets either law.
 package ai_strategy.usa_colorado
 
-import future.keywords.if
-import future.keywords.in
+restricted_actions := {"web_search", "documentation_update", "bootstrap_success"}
 
-# ── 1. DEFAULT DENY ──────────────────────────────────────────────────
-default allow = false
-default reason = "Rejected by USA/Colorado Compliance Bundle."
+ssn_pattern := `\d{3}-\d{2}-\d{4}`
 
-# ── 2. US DATA SOVEREIGNTY (Federal) ─────────────────────────────────
-# Agents must be US-based and explicitly authorized for US regions
-allow if {
-    input.country == "USA"
-    input.scope != "prohibited"
-}
-
-# ── 3. COLORADO PRIVACY ACT (CPA) ────────────────────────────────────
-# Stricter PII controls for Colorado residents ONLY
-deny_jurisdiction if {
-    input.state == "Colorado"
-    input.risk_tier == "High"
-    contains_sensitive_data(input.metadata)
-}
-
-# ── 4. AGENT SCOPING (Strategic) ──────────────────────────────────────
-# Map our strategic scopes to Rego rules
-allow if {
-    input.scope == "global"
-    not deny_jurisdiction
-}
+default allow := false
 
 allow if {
-    input.scope == "developer"
-    input.action_name != "terminal_command"
-    not deny_jurisdiction
+	input.country == "USA"
+	input.scope != "prohibited"
+	scope_ok
+	count(jurisdiction_reasons) == 0
 }
 
-allow if {
-    input.scope == "restricted"
-    input.action_name in ["web_search", "documentation_update", "bootstrap_success"]
-    not deny_jurisdiction
+scope_ok if input.scope == "global"
+
+scope_ok if {
+	input.scope == "developer"
+	input.action_name != "terminal_command"
 }
 
-# ── 5. REASONING ──────────────────────────────────────────────────────
-rejection_reason = "VIOLATION: USA Data Sovereignty (Non-US Region)" if {
-    input.country != "USA"
+scope_ok if {
+	input.scope == "restricted"
+	input.action_name in restricted_actions
 }
 
-rejection_reason = "VIOLATION: Colorado Privacy Act (CPA) Violation" if {
-    input.state == "Colorado"
-    deny_jurisdiction
+contains_sensitive_data(metadata) if metadata.contains_ssn == true
+
+contains_sensitive_data(metadata) if regex.match(ssn_pattern, sprintf("%v", [metadata]))
+
+jurisdiction_reasons contains "Colorado privacy check: sensitive data in a high-risk context" if {
+	input.state == "Colorado"
+	input.risk_tier == "High"
+	contains_sensitive_data(input.metadata)
 }
 
-rejection_reason = "VIOLATION: Strategic Scope Access Denied" if {
-    not allow
-    not deny_jurisdiction
-    input.country == "USA"
+jurisdiction_reasons contains "Colorado SB 26-189 check: consequential decision without consumer notice flag" if {
+	input.state == "Colorado"
+	input.metadata.consequential_decision == true
+	not input.metadata.consumer_notice_given
 }
 
-# Helper to ensure we have a string for regex
-cast_string(x) = x if is_string(x)
-cast_string(x) = sprintf("%v", [x]) if not is_string(x)
+reasons contains r if some r in jurisdiction_reasons
 
-# Helper to check for sensitive data
-contains_sensitive_data(metadata) if {
-    metadata.contains_ssn == true
-}
-contains_sensitive_data(metadata) if {
-    regex.match("\\d{3}-\\d{2}-\\d{4}", cast_string(metadata))
-}
+reasons contains "Region: agent is not declared as US-based" if input.country != "USA"
+
+reasons contains "Scope: action not permitted for this agent scope" if not scope_ok
