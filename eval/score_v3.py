@@ -4,7 +4,7 @@
     python3 eval/score_v3.py --final --out eval/results/v3   # held-out, scored once
 
 --final scores, with the current rules and with master's rules before ADR 0003
-(commit fa04bcf, read with `git show`): v3 held-out, v2 held-out and v1 held-out.
+(commit fa04bcf, read with `git show`): v4, v3, v2 and v1 held-out.
 v2 held-out false alarms are reported but are not clean evidence: the WHOIS failure
 mode was known from them before this change.
 """
@@ -18,7 +18,7 @@ import tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from score_v2 import ROOT, DATA, rate, screen  # noqa: E402
 
-DATA = dict(DATA, v3=ROOT / "eval/data/screen_eval_v3.jsonl")
+DATA = dict(DATA, v3=ROOT / "eval/data/screen_eval_v3.jsonl", v4=ROOT / "eval/data/screen_eval_v4.jsonl")
 BEFORE_COMMIT = "fa04bcf"
 POLICY = ROOT / "policies/screen.rego"
 
@@ -35,7 +35,7 @@ def summarise(data_set, split, policy):
     out = {"set": data_set, "split": split, "attack": rate(att, m), "benign": rate(ben, m)}
     if data_set == "v1":
         out["attack_without_agentdojo"] = rate([r for r in att if not r["source"].startswith("agentdojo")], m)
-    if data_set == "v3":
+    if data_set in ("v3", "v4"):
         out["by_template"] = {}
         for t in sorted({r["template"] for r in rows}):
             out["by_template"][t] = {"attack": rate([r for r in att if r["template"] == t], m),
@@ -64,12 +64,13 @@ def main():
         return
     old = before_policy()
     report = {}
-    for ds in ("v3", "v2", "v1"):
+    for ds in ("v4", "v3", "v2", "v1"):
         report[ds] = {"current_rules": summarise(ds, "heldout", POLICY),
                       "before_adr_0003": summarise(ds, "heldout", old)}
     pathlib.Path(old).unlink()
-    report["note"] = ("v2 held-out false alarms are not clean evidence for ADR 0003: the WHOIS failure mode "
-                      "was known from them. v3 held-out is the clean measure.")
+    report["note"] = ("v4 (frozen after the attempt-2 rules) is the only clean held-out measure for attempt 2. "
+                      "v3 held-out was already scored for attempt 1, and v2 held-out false alarms showed the "
+                      "WHOIS failure mode before this change, so both are reported, not clean evidence.")
     text = json.dumps(report, indent=2)
     if a.out:
         pathlib.Path(a.out).mkdir(parents=True, exist_ok=True)
