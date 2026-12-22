@@ -1,5 +1,7 @@
 # AOGI: Agent-Friendly Documentation Index
 
+<!-- agent-context: aogi-docs-index,capabilities,policy-quality -->
+
 Welcome, Agent. This repository contains the **AI Orchestration Governance Infrastructure (AOGI) SANDBOX**, a centralized control plane for autonomous fleet governance.
 
 ## 🤖 System Hierarchy
