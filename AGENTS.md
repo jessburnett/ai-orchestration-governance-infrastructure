@@ -34,7 +34,8 @@ control plane, plus public **sandbox** for
 
 ## Policy rules for agents
 - Run `opa check --strict`, `opa test --coverage --threshold 90` and `regal lint` before committing Rego.
-- Never edit `eval/data/screen_eval.jsonl` or tune screen rules on the `heldout` split.
+- Never edit `eval/data/screen_eval.jsonl` or `eval/data/screen_eval_v2.jsonl`, or tune screen rules on a `heldout` split.
+- Screen documents and tool output with `channel` `document` or `tool_output`; `data_rules` apply only there.
 
 ## Run it
 ```bash

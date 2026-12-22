@@ -84,15 +84,20 @@ opa test --coverage --threshold 90 policies/ data/governance.json
 regal lint policies/ conftest/
 conftest test data/governance.json -p conftest/
 python3 eval/score.py --split heldout
+python3 eval/score_v2.py --set v2 --split heldout   # documents and tool output
 ```
 
-Screening results and their limits are in [eval/RESULTS.md](eval/RESULTS.md). Rule messages describe the check that fired; they are not legal determinations.
+Screening results and their limits are in [eval/RESULTS.md](eval/RESULTS.md) and, for
+injections hidden in documents and tool output, [eval/RESULTS-v2.md](eval/RESULTS-v2.md).
+Send retrieved or tool content to `aogi.screen` with `"channel": "document"` or
+`"tool_output"` (and an optional `"source"`) so the data-only rules apply. Rule messages describe the check that fired; they are not legal determinations.
 
 ---
 
 ## Documentation
 
 - [Decision record: Rego v1 rebuild](docs/adr/0001-rego-v1-rebuild.md)
+- [Decision record: document and tool-output screening](docs/adr/0002-document-and-tool-output-screening.md)
 - [Threat model](docs/threat-model.md)
 - [Agent-Friendly Index](ai-docs/INDEX.md)
 - [Test and Audit Guide](tests/README.md)

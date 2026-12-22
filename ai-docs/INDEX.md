@@ -30,6 +30,8 @@ The AOGI system is organized into a **5-Pillar CAF Lifecycle** and an **Executiv
 - [Decision record: Rego v1 rebuild](../docs/adr/0001-rego-v1-rebuild.md)
 - [Threat model](../docs/threat-model.md)
 - [Screening eval results](../eval/RESULTS.md)
+- [Decision record: document and tool-output screening](../docs/adr/0002-document-and-tool-output-screening.md)
+- [Screening results v2: documents and tool output](../eval/RESULTS-v2.md)
 
 ## 🗺️ Roadmaps
 - [Roadmap: Education & Child Safety Pack](../blueprints/roadmap.md) — in flight

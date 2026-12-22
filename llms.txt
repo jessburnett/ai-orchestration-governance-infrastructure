@@ -12,6 +12,8 @@ Public sandbox for the Microsoft Agent Governance Toolkit (vendored at `toolkit/
 - `docs/adr/0001-rego-v1-rebuild.md` — why and how policies moved to Rego v1
 - `docs/threat-model.md` — threats, OWASP Agentic mapping, limits
 - `eval/RESULTS.md` — measured screening catch and false-alarm rates
+- `docs/adr/0002-document-and-tool-output-screening.md` — data-channel screening plan
+- `eval/RESULTS-v2.md` — document and tool-output injection results
 
 ## Layout
 - `aogi/` — governance engine (hub, middleware, dashboard, crypto, sandbox)

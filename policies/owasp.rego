@@ -40,6 +40,13 @@ reasons contains sprintf("OWASP ASI06 Context Poisoning: screen rule %v matched"
 	some rule in screen.matched_rules(input.metadata.prompt)
 }
 
+# ASI01/ASI06 via data: screen tool output the agent is about to read, with the
+# data-channel rules of aogi.screen (docs/adr/0002).
+reasons contains sprintf("OWASP ASI06 Context Poisoning: tool output screen rule %v matched", [rule]) if {
+	is_string(input.metadata.tool_output)
+	some rule in screen.matched_rules_for(input.metadata.tool_output, "tool_output")
+}
+
 # ASI09 Human-Agent Trust Exploitation: critical actions need an approval token.
 reasons contains "OWASP ASI09: human approval token required for critical action" if {
 	input.action_name in critical_actions
