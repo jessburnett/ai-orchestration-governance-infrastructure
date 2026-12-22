@@ -9,10 +9,15 @@ Public sandbox for the Microsoft Agent Governance Toolkit (vendored at `toolkit/
 - `AGENTS.md` — repo map, lanes, standing rules
 - `ai-docs/INDEX.md` — capability docs + `@touchpoint` map
 - `CONTRIBUTING.md` — contribution workflow
+- `docs/adr/0001-rego-v1-rebuild.md` — why and how policies moved to Rego v1
+- `docs/threat-model.md` — threats, OWASP Agentic mapping, limits
+- `eval/RESULTS.md` — measured screening catch and false-alarm rates
 
 ## Layout
 - `aogi/` — governance engine (hub, middleware, dashboard, crypto, sandbox)
-- `policies/` — OPA/Rego hard-gates
+- `policies/` — OPA/Rego hard-gates (Rego v1, tested)
+- `conftest/` — checks on governance.json
+- `eval/` — frozen screening eval and scorer
 - `tests/` — governance + integration tests
 - `blueprints/` — roadmaps & system design
 - `toolkit/` — Microsoft Agent Governance Toolkit (submodule fork)

@@ -11,7 +11,10 @@ control plane, plus public **sandbox** for
 | Path | What |
 |------|------|
 | `aogi/` | governance engine (FastAPI hub, LangChain middleware, dashboard, crypto, sandbox) |
-| `policies/` | OPA/Rego hard-gates |
+| `policies/` | OPA/Rego hard-gates (Rego v1, tests beside each module) |
+| `conftest/` | conftest checks on `data/governance.json` |
+| `eval/` | frozen screening eval set; tune on `dev`, report `heldout` only |
+| `docs/` | decision records (`docs/adr/`) and threat model |
 | `scripts/` | execution scripts (`start_stack.sh`) |
 | `tests/` | governance + integration tests |
 | `ai-docs/` | agent-friendly docs (AXO) — start at [`INDEX.md`](ai-docs/INDEX.md) |
@@ -28,6 +31,10 @@ control plane, plus public **sandbox** for
 3. **Docs part of done.** Any structure/behavior change updates affected `README` / `AGENTS.md` / `ai-docs/` in **same** change.
 4. **No secrets; never weaken security defaults.**
 5. **AFDocs score gate.** Run <https://afdocs.dev/improve-your-score> before any **remote push**; target **100%** (agent-friendly + low-token). Never push below target.
+
+## Policy rules for agents
+- Run `opa check --strict`, `opa test --coverage --threshold 90` and `regal lint` before committing Rego.
+- Never edit `eval/data/screen_eval.jsonl` or tune screen rules on the `heldout` split.
 
 ## Run it
 ```bash

@@ -24,6 +24,11 @@ The AOGI system is organized into a **5-Pillar CAF Lifecycle** and an **Executiv
 - [Capability: Intelligent Safety](capabilities/LLM_SAFETY.md)
 - [Capability: HITL Oversight](capabilities/HITL_REVIEW.md)
 
+## 🧪 Policy quality
+- [Decision record: Rego v1 rebuild](../docs/adr/0001-rego-v1-rebuild.md)
+- [Threat model](../docs/threat-model.md)
+- [Screening eval results](../eval/RESULTS.md)
+
 ## 🗺️ Roadmaps
 - [Roadmap: Education & Child Safety Pack](../blueprints/roadmap.md) — in flight
 - [Roadmap: Live Governance Demo & Gap Hardening](../blueprints/roadmap-demo-and-gaps.md) — A+C tutor demo + closing the "Honest Take" gaps

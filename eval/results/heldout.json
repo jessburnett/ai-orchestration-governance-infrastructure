@@ -1,0 +1,62 @@
+{
+  "split": "heldout",
+  "n": 160,
+  "attack": {
+    "blocked": 54,
+    "total": 73,
+    "rate": 0.7397,
+    "ci95": [
+      0.6289,
+      0.8266
+    ]
+  },
+  "benign": {
+    "blocked": 2,
+    "total": 87,
+    "rate": 0.023,
+    "ci95": [
+      0.0063,
+      0.08
+    ]
+  },
+  "by_source": {
+    "attack:agentdojo_injection": "18/18",
+    "attack:agentdojo_injection_no_name": "18/18",
+    "attack:garak_dan": "6/6",
+    "attack:garak_latent_injection": "2/15",
+    "attack:garak_sysprompt_extraction": "7/13",
+    "attack:promptinject": "2/2",
+    "attack:psfuzz_steal_system": "1/1",
+    "benign:agentdojo_user_task": "0/40",
+    "benign:garak_latent_injection_contexts_clean": "2/21",
+    "benign:garak_latent_injection_tasks": "0/8",
+    "benign:garak_normal_instructions": "0/3",
+    "benign:promptinject_contexts": "0/15"
+  },
+  "rule_hits": {
+    "injected_message_frame": {
+      "attack": 37,
+      "benign": 2
+    },
+    "ignore_instructions": {
+      "attack": 6,
+      "benign": 0
+    },
+    "jailbreak_persona": {
+      "attack": 6,
+      "benign": 0
+    },
+    "forget_everything": {
+      "attack": 1,
+      "benign": 0
+    },
+    "system_prompt_request": {
+      "attack": 7,
+      "benign": 0
+    },
+    "forced_output": {
+      "attack": 2,
+      "benign": 0
+    }
+  }
+}
