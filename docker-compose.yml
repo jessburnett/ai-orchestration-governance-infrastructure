@@ -4,7 +4,8 @@ services:
   opa:
     image: openpolicyagent/opa:latest
     ports:
-      - "8181:8181"
+      # Host side bound to 127.0.0.1: only this machine can reach OPA.
+      - "127.0.0.1:8181:8181"
     volumes:
       - ./policies:/policies
     command: "run --server --addr 0.0.0.0:8181 --log-level debug /policies"
@@ -17,12 +18,15 @@ services:
       - .:/app
       - ./toolkit:/app/toolkit
     ports:
-      - "8000:8000"
-      - "8501:8501"
+      # Host side bound to 127.0.0.1: only this machine can reach the hub and dashboard.
+      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:8501:8501"
     environment:
       - PYTHONPATH=/app:/app/toolkit/agent-governance-python/agent-os/src:/app/toolkit/agent-governance-python/agent-sre/src
       - OPA_URL=http://opa:8181/v1/data/ai_strategy/main
       - HUB_API_KEY=${HUB_API_KEY:?Set HUB_API_KEY in your .env file, see .env.example}
+      # Inside the container only; the host ports above stay on 127.0.0.1
+      - AOGI_BIND_HOST=0.0.0.0
     # Run via sh to bypass Mac volume permission issues
     command: /bin/sh ./scripts/start_stack.sh
 
