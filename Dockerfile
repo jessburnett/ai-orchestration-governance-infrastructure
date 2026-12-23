@@ -23,6 +23,10 @@ COPY aogi/ ./aogi/
 COPY scripts/start_stack.sh ./scripts/
 RUN chmod +x scripts/start_stack.sh
 
+# Listen on all interfaces inside the container so published ports work.
+# Publish on the host with 127.0.0.1:PORT:PORT to keep them off the network.
+ENV AOGI_BIND_HOST=0.0.0.0
+
 EXPOSE 8000
 EXPOSE 8501
 

@@ -6,9 +6,15 @@ REPO_ROOT="$(dirname "$SCRIPT_DIR")"
 cd "$REPO_ROOT" || exit 1
 export PYTHONPATH="$REPO_ROOT:$PYTHONPATH"
 
+# Listen only on this machine by default, so nothing else on the network can
+# reach the hub or dashboard. The Docker image sets AOGI_BIND_HOST=0.0.0.0
+# inside the container; docker-compose.yml then publishes the ports on the
+# host's 127.0.0.1 only.
+BIND_HOST="${AOGI_BIND_HOST:-127.0.0.1}"
+
 # Start the Governance Hub in the background
 echo "🚀 Starting Governance Hub..."
-uvicorn aogi.ecosystem_hub:app --host 0.0.0.0 --port 8000 &
+uvicorn aogi.ecosystem_hub:app --host "$BIND_HOST" --port 8000 &
 
 # Wait for the Hub using a more universal check
 echo "⏳ Waiting for Hub to start on port 8000..."
@@ -27,4 +33,4 @@ echo "✅ Hub is READY!"
 
 # Start the Dashboard
 echo "📊 Starting Dashboard..."
-streamlit run aogi/dashboard.py --server.address 0.0.0.0 --server.enableCORS=false --server.enableXsrfProtection=false
+streamlit run aogi/dashboard.py --server.address "$BIND_HOST"
