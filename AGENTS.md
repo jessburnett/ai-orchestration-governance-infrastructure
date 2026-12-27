@@ -39,7 +39,7 @@ control plane, plus public **sandbox** for
 
 ## Run it
 ```bash
-docker compose up --build      # hub :8000 · dashboard :8501
+docker compose up --build      # hub :8000 · dashboard :8501 (127.0.0.1 only)
 ```
 
 ## Conventions

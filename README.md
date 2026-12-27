@@ -71,6 +71,11 @@ export HUB_API_KEY=$(openssl rand -hex 32)
 ./scripts/start_stack.sh
 ```
 
+The hub (`:8000`), dashboard (`:8501`) and OPA (`:8181`) listen on `127.0.0.1` only,
+so other devices on your network can't reach them. To open them on purpose, set
+`AOGI_BIND_HOST` (local run) or change the `127.0.0.1:` prefix in
+`docker-compose.yml`.
+
 ---
 
 ## Policy checks

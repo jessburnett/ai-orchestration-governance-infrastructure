@@ -257,5 +257,8 @@ def clear_measurements(x_api_key: str = Header(None)):
     return {"status": "cleared"}
 
 if __name__ == "__main__":
+    import os
+
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    # Loopback by default; set AOGI_BIND_HOST to listen elsewhere on purpose.
+    uvicorn.run(app, host=os.environ.get("AOGI_BIND_HOST", "127.0.0.1"), port=8000)
